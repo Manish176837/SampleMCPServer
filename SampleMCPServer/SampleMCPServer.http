@@ -1,0 +1,24 @@
+@SampleMCPServer_HostAddress = http://localhost:5186
+
+### Test Hello Tool
+GET {{SampleMCPServer_HostAddress}}/hello
+Accept: application/json
+
+###
+
+### MCP Tools Discovery
+GET {{SampleMCPServer_HostAddress}}/mcp/tools
+Accept: application/json
+
+###
+
+### MCP Tool Invocation
+POST {{SampleMCPServer_HostAddress}}/mcp/invoke
+Content-Type: application/json
+
+{
+  "tool": "hello",
+  "arguments": {
+    "name": "Manish"
+  }
+}
